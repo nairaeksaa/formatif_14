@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Naira Eksa</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet"
+        href="https://cdn-uicons.flaticon.com/3.0.0/uicons-solid-rounded/css/uicons-solid-rounded.css" />
+    <link rel="stylesheet"
+        href="https://cdn-uicons.flaticon.com/3.0.0/uicons-solid-straight/css/uicons-solid-straight.css" />
+</head>
+
+<body class="bg-[#F5F1EE] h-screen font-[Poppins]">
+    <img src="IMAGE/bg-1.png" class="absolute top-0 -z-10 w-96 left-[600px]" />
+    <nav class="w-full px-8 py-3 flex items-center justify-between">
+        <!-- LOGO -->
+        <div class="flex items-center">
+            <img src="IMAGE/Starbucks-Logo.png" class="h-7" />
+            <div class="flex gap-1 items-center text-xs">
+                <div>
+                    <i class="fi fi-ss-star text-[#2F7B5D]"></i>
+                </div>
+                <div class="font-extrabold text-green-900">STARBUCKS</div>
+                <div>
+                    <i class="fi fi-ss-star text-[#2F7B5D]"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- MENU -->
+        <div class="flex gap-5 text-[#6D4C41] font-semibold text-xs">
+            <a href="#">Menu</a>
+            <a href="#">Trending</a>
+            <a href="#">About us</a>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="flex gap-1">
+            <div class="text-right text-[8px]">
+                <p>Naira Eksa</p>
+                <p>nairaeksa59@gmail.com</p>
+            </div>
+            <div>
+                <img src="IMAGE/user.png" class="w-6">
+            </div>
+            <div>
+                <div class="bg-white h-6 w-6 rounded-full flex items-center justify-center"><i
+                        class="fi fi-sr-shopping-cart text-xs mt-1"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ORDER -->
+    <div class="flex justify-center mt-20">
+        <div class="bg-white p-8 w-1/3 rounded-3xl shadow">
+            <div class="font-bold text-xl mb-2">YOUR ORDER</div>
+            <hr>
+            <div class="flex items-center justify-between mt-4">
+                <div class="flex items-center gap-3">
+                    <div>
+                        <div class="font-bold text-sm">Caramel Mocha</div>
+                        <div class="flex items-center gap-2 mt-1">
+                        </div>
+                        <div class="text-xs text-gray-500 mt-1">
+                            IDR 30.000 / item
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 mt-2">
+                    <button onclick="changeQty(-1)" class="px-2 bg-gray-200 rounded">-</button>
+                    <span id="qty" class="font-bold">1</span>
+                    <button onclick="changeQty(1)" class="px-2 bg-gray-200 rounded">+</button>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="flex justify-between font-bold text-emerald-800">
+                <span>Total Price</span>
+                <span>IDR <span id="totalPrice">30000</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PEMBAYARAN -->
+    <div class="flex items-center justify-center mt-4">
+        <div class="bg-white p-8 w-1/3 rounded-3xl">
+            <div class="font-bold text-[#595959] text-xl">PAYMENT METHODE</div>
+            <hr class="border-1 mt-2" />
+            <form onsubmit="handleSubmit(event)" method="post">
+                <form onsubmit="handleCencel(event2)" method="post">
+                    <div class="mt-4">
+                        <select id="paymentMethod" class="w-full border rounded-lg p-2"
+                            onchange="handlePaymentChange()">
+                            <option value="">Pilih Payment</option>
+                            <option value="gopay">Gopay</option>
+                            <option value="dana">Dana</option>
+                            <option value="ovo">Ovo</option>
+                        </select>
+                    </div>
+                    <div id="paymentDetail" class="mt-6 hidden text-center">
+                        <p class="text-gray-600 text-sm">Nomor Pembayaran</p>
+                        <p id="paymentNumber" class="font-bold text-lg mt-1"></p>
+
+                        <img id="paymentQr" src="" alt="Qr Code" class="w-40 h-40 mx-auto mt-4" />
+                    </div>
+                    <button type="submit" class="bg-[#2F7B5D] text-white px-8 mt-4 py-1 rounded-3xl"
+                        onclick="showToast()">
+                        Submit
+                    </button>
+                    <button type="cencel" class="bg-[#FF0000] text-white px-8 py-1 rounded-3xl" onclick="showToast2()">
+                        Cencel
+                    </button>
+                </form>
+            </form>
+        </div>
+    </div>
+    <div id="toast"
+        class="fixed top-6 right-6 bg-emerald-100 text-emerald-800 px-6 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 backdrop-blur-2xl backdrop-saturate-150">
+        ✔ Payment berhasil!
+    </div>
+    <div id="toastcencel"
+        class="fixed top-6 right-6 bg-red-600 text-red-100 px-6 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 backdrop-blur-2xl backdrop-saturate-150">
+        - Payment batal!
+    </div>
+    <script>
+        let qty = 1;
+        const price = 30000;
+
+        function changeQty(val) {
+            qty = Math.max(1, qty + val);
+            document.getElementById("qty").textContent = qty;
+            document.getElementById("totalPrice").textContent = qty * price;
+        }
+
+        function handlePaymentChange() {
+            const method = document.getElementById("paymentMethod").value;
+            const detail = document.getElementById("paymentDetail");
+            const number = document.getElementById("paymentNumber");
+            const qr = document.getElementById("paymentQr");
+
+            if (method === "gopay") {
+                detail.classList.remove("hidden");
+                number.textContent = "060305";
+                qr.src =
+                    "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=GOPAY-12345";
+            } else if (method === "dana") {
+                detail.classList.remove("hidden");
+                number.textContent = "040221";
+                qr.src =
+                    "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=DANA-67890";
+            } else if (method === "ovo") {
+                detail.classList.remove("hidden");
+                number.textContent = "202526";
+                qr.src =
+                    "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=OVO-08520";
+            } else {
+                detail.classList.add("hidden");
+                number.textContent = "";
+                qr.src = "";
+            }
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            showToast();
+        }
+
+        function showToast() {
+            const toast = document.getElementById("toast");
+
+            toast.classList.remove("opacity-0");
+            toast.classList.add("opacity-100");
+
+            setTimeout(() => {
+                toast.classList.remove("opacity-100");
+                toast.classList.add("opacity-0");
+            }, 3000);
+        }
+
+        function handleCencel(event2) {
+            event2.preventDefault2();
+            showToast2();
+        }
+
+        function showToast2() {
+            const toastcencel = document.getElementById("toastcencel");
+
+            toastcencel.classList.remove("opacity-0");
+            toastcencel.classList.add("opacity-100");
+
+            setTimeout(() => {
+                toastcencel.classList.remove("opacity-100");
+                toastcencel.classList.add("opacity-0");
+            }, 3000);
+        }
+    </script>
+
+</body>
+
+</html>
